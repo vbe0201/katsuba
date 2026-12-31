@@ -25,9 +25,16 @@
           version = katsuba_toml.package.version;
           src = ./.;
           cargoLock.lockFile = ./Cargo.lock;
-          nativeBuildInputs = with pkgs.rustPlatform; [cargoBuildHook];
+          nativeBuildInputs = with pkgs; [rustPlatform.cargoBuildHook installShellFiles];
           buildAndTestSubdir = "src/katsuba";
           buildInputs = with pkgs; [python3];
+
+          postInstall = ''
+            for shell in bash fish zsh; do
+              "$out/bin/katsuba" completions "$shell" > "katsuba.$shell"
+              installShellCompletion "katsuba.$shell"
+            done
+          '';
         };
 
         packages."katsuba-py" = pkgs.python3.pkgs.buildPythonPackage {

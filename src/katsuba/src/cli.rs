@@ -27,6 +27,7 @@ pub struct Cli {
 #[derive(Debug, Subcommand)]
 pub enum KatsubaCommand {
     Bcd(bcd::Bcd),
+    Completions(completions::Completions),
     Cs(cs::ClientSig),
     Hash(hash::Hash),
     Nav(nav::Nav),
@@ -39,6 +40,7 @@ impl Command for KatsubaCommand {
     fn handle(self) -> eyre::Result<()> {
         match self {
             Self::Bcd(bcd) => bcd.handle(),
+            Self::Completions(completions) => completions.handle(),
             Self::Cs(cs) => cs.handle(),
             Self::Hash(hash) => hash.handle(),
             Self::Nav(nav) => nav.handle(),

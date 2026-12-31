@@ -1,4 +1,5 @@
 pub mod bcd;
+pub mod completions;
 pub mod cs;
 pub mod hash;
 pub mod nav;

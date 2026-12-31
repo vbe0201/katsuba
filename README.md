@@ -60,6 +60,24 @@ katsuba = { git = "https://github.com/vbe0201/katsuba.git" }
 For general help, see the output of the `--help` flag for `katsuba` and its
 individual subcommands.
 
+### Shell completions
+
+`katsuba completions [SHELL]` writes a completion script to standard output.
+It detects the shell from `$SHELL` or accepts `bash`, `elvish`, `fish`,
+`powershell`, or `zsh` explicitly. For example, to enable completions in the
+current Bash session, run:
+
+```shell
+$ source <(katsuba completions bash)
+```
+
+The [Nix package](flake.nix) installs the scripts in the standard completion
+directories for Bash, Fish, and Zsh so each shell can load its own script.
+
+The [CLI](src/katsuba/src/cli.rs) dispatches `completions` to the
+[completion handler](src/katsuba/src/cmd/completions.rs), which generates
+the script from the same command definitions used to parse arguments.
+
 ### ObjectProperty types
 
 For the `katsuba op` subcommands to work properly, a type list must be provided.

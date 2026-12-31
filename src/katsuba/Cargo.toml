@@ -20,6 +20,7 @@ katsuba-utils = { path = "../katsuba-utils" }
 katsuba-wad = { path = "../katsuba-wad" }
 
 clap = { version = "4", features = ["derive", "env"] }
+clap_complete = "4"
 color-eyre = { version = "0.6", default-features = false }
 either = "1"
 eyre = "0.6"
